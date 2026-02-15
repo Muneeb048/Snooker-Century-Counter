@@ -1,0 +1,17 @@
+{
+  "name": "Snooker Century Counter",
+  "short_name": "Snooker Counter",
+  "description": "Track snooker breaks and scores offline.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#021e0e",
+  "theme_color": "#021e0e",
+  "icons": [
+    {
+      "src": "/globe.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
