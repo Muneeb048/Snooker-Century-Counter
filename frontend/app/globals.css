@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+/* ─── Snooker Theme Tokens for Tailwind ─── */
+@theme inline {
+  --color-baize: #0a5c2f;
+  --color-baize-dark: #073d1f;
+  --color-baize-light: #0d7a3e;
+  --color-cushion: #3a2518;
+  --color-wood: #5c3a1e;
+  --color-wood-light: #7a5230;
+  --color-gold: #d4a843;
+  --color-gold-light: #f0cc6b;
+  --color-gold-dim: #a67c2e;
+  --color-text-primary: #f5f0e8;
+  --color-text-secondary: #b8b0a0;
+  --color-text-muted: #7a7466;
+
+  --color-ball-red: #cc2936;
+  --color-ball-yellow: #e8c833;
+  --color-ball-green: #0a8f3f;
+  --color-ball-brown: #8b4513;
+  --color-ball-blue: #2255aa;
+  --color-ball-pink: #e75480;
+  --color-ball-black: #1a1a1a;
+  --color-ball-white: #f0ece4;
+
+  --color-background: #0a5c2f;
+  --color-foreground: #f5f0e8;
+
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-baize);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Baize Texture Background ─── */
+.baize-bg {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(13, 122, 62, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(13, 122, 62, 0.3) 0%, transparent 50%),
+    linear-gradient(135deg, var(--color-baize-dark) 0%, var(--color-baize) 50%, var(--color-baize-dark) 100%);
+  min-height: 100vh;
+}
+
+/* ─── Glass Panels ─── */
+.glass-panel {
+  background: rgba(5, 45, 22, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 168, 67, 0.2);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-dark {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+/* ─── Ball Buttons ─── */
+.ball-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: white;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow:
+    inset 0 -4px 6px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.ball-btn::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 25%;
+  width: 30%;
+  height: 20%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.5), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ball-btn:hover {
+  transform: scale(1.1);
+  box-shadow:
+    inset 0 -4px 6px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.ball-btn:active { transform: scale(0.95); }
+.ball-btn.clicked { animation: ballPop 0.35s ease; }
+
+.ball-red { background: radial-gradient(circle at 35% 35%, #e84050, var(--color-ball-red), #991020); }
+.ball-yellow { background: radial-gradient(circle at 35% 35%, #f5e060, var(--color-ball-yellow), #b89a18); color: #333; }
+.ball-green { background: radial-gradient(circle at 35% 35%, #22c060, var(--color-ball-green), #065a28); }
+.ball-brown { background: radial-gradient(circle at 35% 35%, #b06830, var(--color-ball-brown), #5a2a08); }
+.ball-blue { background: radial-gradient(circle at 35% 35%, #4488dd, var(--color-ball-blue), #143870); }
+.ball-pink { background: radial-gradient(circle at 35% 35%, #ff80a8, var(--color-ball-pink), #a03058); }
+.ball-black { background: radial-gradient(circle at 35% 35%, #555, var(--color-ball-black), #000); }
+
+/* ─── Score Display ─── */
+.score-display {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 5rem;
+  line-height: 1;
+  background: linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold) 50%, var(--color-gold-dim) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.break-display {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: var(--color-gold-light);
+}
+
+/* ─── Century Badge ─── */
+.century-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dim));
+  color: #1a1a1a;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Button Variants ─── */
+.btn-primary {
+  background: linear-gradient(135deg, #f0cc6b 0%, #d4a843 50%, #a67c2e 100%);
+  color: #1a1a1a;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow:
+    0 3px 12px rgba(212, 168, 67, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #f5da85 0%, #f0cc6b 50%, #d4a843 100%);
+  box-shadow:
+    0 6px 24px rgba(212, 168, 67, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 10px 22px;
+  border: 1px solid rgba(212, 168, 67, 0.25);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  background: rgba(212, 168, 67, 0.1);
+  border-color: rgba(212, 168, 67, 0.4);
+  color: var(--color-gold-light);
+}
+
+.btn-danger {
+  background: rgba(204, 41, 54, 0.15);
+  color: #ff6b7a;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 8px 18px;
+  border: 1px solid rgba(204, 41, 54, 0.3);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-danger:hover {
+  background: rgba(204, 41, 54, 0.3);
+  border-color: rgba(204, 41, 54, 0.5);
+}
+
+/* ─── Inputs ─── */
+.input-field {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+.input-field::placeholder { color: var(--color-text-muted); }
+.input-field:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* ─── Player Card ─── */
+.player-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+.player-card.active {
+  background: rgba(212, 168, 67, 0.08);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 20px rgba(212, 168, 67, 0.12);
+}
+.player-card:hover { background: rgba(255, 255, 255, 0.07); }
+
+/* ─── Match Card ─── */
+.match-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+.match-card:hover { background: rgba(255, 255, 255, 0.07); }
+
+/* ─── Labels ─── */
+.section-label {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+/* ─── Animations ─── */
+@keyframes ballPop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.25); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes chipIn {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes scoreFlash {
+  0% { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)); }
+  50% { filter: drop-shadow(0 0 20px rgba(212, 168, 67, 0.6)); }
+  100% { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)); }
+}
+
+.score-flash { animation: scoreFlash 0.4s ease; }
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.5s ease; }
+
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateX(-20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.slide-in { animation: slideIn 0.4s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes celebrateIn {
+  0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.shot-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  animation: chipIn 0.3s ease;
+}
+
+/* ─── Celebration Overlay ─── */
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease;
+}
+
+.celebration-content {
+  text-align: center;
+  animation: celebrateIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Confetti ─── */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ─── Responsive Ball Buttons ─── */
+@media (max-width: 640px) {
+  .score-display { font-size: 3.5rem; }
+  .break-display { font-size: 1.75rem; }
+  .ball-btn { width: 56px; height: 56px; font-size: 0.95rem; }
+}
